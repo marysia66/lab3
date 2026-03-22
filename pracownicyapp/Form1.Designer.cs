@@ -1,4 +1,4 @@
-﻿namespace pracownicyapp
+﻿namespace PracownicyApp
 {
     partial class Form1
     {
