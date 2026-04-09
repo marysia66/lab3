@@ -33,6 +33,8 @@
             this.btnUsun = new System.Windows.Forms.Button();
             this.btnSaveToCSV = new System.Windows.Forms.Button();
             this.btnLoadCSV = new System.Windows.Forms.Button();
+            this.brnSaveJSON = new System.Windows.Forms.Button();
+            this.btnLoadJSON = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -83,11 +85,31 @@
             this.btnLoadCSV.Text = "Odczyt z .csv";
             this.btnLoadCSV.UseVisualStyleBackColor = true;
             // 
+            // brnSaveJSON
+            // 
+            this.brnSaveJSON.Location = new System.Drawing.Point(73, 386);
+            this.brnSaveJSON.Name = "brnSaveJSON";
+            this.brnSaveJSON.Size = new System.Drawing.Size(187, 27);
+            this.brnSaveJSON.TabIndex = 5;
+            this.brnSaveJSON.Text = "zapis JSON";
+            this.brnSaveJSON.UseVisualStyleBackColor = true;
+            // 
+            // btnLoadJSON
+            // 
+            this.btnLoadJSON.Location = new System.Drawing.Point(325, 386);
+            this.btnLoadJSON.Name = "btnLoadJSON";
+            this.btnLoadJSON.Size = new System.Drawing.Size(204, 27);
+            this.btnLoadJSON.TabIndex = 6;
+            this.btnLoadJSON.Text = "odczyt JSON";
+            this.btnLoadJSON.UseVisualStyleBackColor = true;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.btnLoadJSON);
+            this.Controls.Add(this.brnSaveJSON);
             this.Controls.Add(this.btnLoadCSV);
             this.Controls.Add(this.btnSaveToCSV);
             this.Controls.Add(this.btnUsun);
@@ -95,6 +117,7 @@
             this.Controls.Add(this.dataGridView1);
             this.Name = "Form1";
             this.Text = "Form1";
+            this.Load += new System.EventHandler(this.Form1_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.ResumeLayout(false);
 
@@ -107,6 +130,8 @@
         private System.Windows.Forms.Button btnUsun;
         private System.Windows.Forms.Button btnSaveToCSV;
         private System.Windows.Forms.Button btnLoadCSV;
+        private System.Windows.Forms.Button brnSaveJSON;
+        private System.Windows.Forms.Button btnLoadJSON;
     }
 }
 
