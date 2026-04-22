@@ -73,6 +73,7 @@
             this.btnSaveToCSV.TabIndex = 3;
             this.btnSaveToCSV.Text = "Zapis do .csv";
             this.btnSaveToCSV.UseVisualStyleBackColor = true;
+            this.btnSaveToCSV.Click += new System.EventHandler(this.btnSaveCSV_Click);
             // 
             // btnLoadCSV
             // 
@@ -82,6 +83,7 @@
             this.btnLoadCSV.TabIndex = 4;
             this.btnLoadCSV.Text = "Odczyt z .csv";
             this.btnLoadCSV.UseVisualStyleBackColor = true;
+            this.btnLoadCSV.Click += new System.EventHandler(this.btnLoadCSV_Click);
             // 
             // Form1
             // 
