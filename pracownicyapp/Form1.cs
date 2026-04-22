@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.IO;
+using System.Linq;
 using System.Windows.Forms;
 using System.Text.Json;
 
@@ -15,6 +16,11 @@ namespace PracownicyApp
         public Form1()
         {
             InitializeComponent();
+            SetupTable();
+        }
+
+        private void SetupTable()
+        {
             if (dataTable.Columns.Count == 0)
             {
                 dataTable.Columns.Add("ID", typeof(int));
@@ -37,18 +43,31 @@ namespace PracownicyApp
             }
         }
 
+        private void btnUsun_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.CurrentRow != null && !dataGridView1.CurrentRow.IsNewRow)
+            {
+                dataGridView1.Rows.Remove(dataGridView1.CurrentRow);
+            }
+        }
+
         private void btnSaveJSON_Click(object sender, EventArgs e)
         {
             SaveFileDialog sfd = new SaveFileDialog { Filter = "JSON|*.json" };
             if (sfd.ShowDialog() == DialogResult.OK)
             {
-                var lista = new List<Osoba>();
+                List<Osoba> lista = new List<Osoba>();
                 foreach (DataRow r in dataTable.Rows)
                 {
-                    lista.Add(new Osoba(Convert.ToInt32(r["ID"]), r["Imię"].ToString(), r["Nazwisko"].ToString(), Convert.ToInt32(r["Wiek"]), r["Stanowisko"].ToString()));
+                    lista.Add(new Osoba(
+                        Convert.ToInt32(r["ID"]),
+                        r["Imię"].ToString(),
+                        r["Nazwisko"].ToString(),
+                        Convert.ToInt32(r["Wiek"]),
+                        r["Stanowisko"].ToString()));
                 }
-                string json = JsonSerializer.Serialize(lista);
-                File.WriteAllText(sfd.FileName, json);
+                string jsonString = JsonSerializer.Serialize(lista);
+                File.WriteAllText(sfd.FileName, jsonString);
             }
         }
 
@@ -57,8 +76,9 @@ namespace PracownicyApp
             OpenFileDialog ofd = new OpenFileDialog { Filter = "JSON|*.json" };
             if (ofd.ShowDialog() == DialogResult.OK)
             {
-                string json = File.ReadAllText(ofd.FileName);
-                var wczytane = JsonSerializer.Deserialize<List<Osoba>>(json);
+                string jsonString = File.ReadAllText(ofd.FileName);
+                List<Osoba> wczytane = JsonSerializer.Deserialize<List<Osoba>>(jsonString);
+
                 dataTable.Rows.Clear();
                 foreach (var o in wczytane)
                 {
@@ -68,13 +88,9 @@ namespace PracownicyApp
             }
         }
 
-        private void btnUsun_Click(object sender, EventArgs e)
+        private void Form1_Load(object sender, EventArgs e)
         {
-            if (dataGridView1.CurrentRow != null && !dataGridView1.CurrentRow.IsNewRow)
-                dataGridView1.Rows.Remove(dataGridView1.CurrentRow);
         }
-
-        private void Form1_Load(object sender, EventArgs e) { }
     }
 
     public class Osoba
@@ -84,6 +100,7 @@ namespace PracownicyApp
         public string Nazwisko { get; set; }
         public int Wiek { get; set; }
         public string Stanowisko { get; set; }
+
         public Osoba() { }
         public Osoba(int id, string imie, string nazwisko, int wiek, string stan)
         {

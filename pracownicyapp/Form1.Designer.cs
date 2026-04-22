@@ -93,6 +93,7 @@
             this.brnSaveJSON.TabIndex = 5;
             this.brnSaveJSON.Text = "zapis JSON";
             this.brnSaveJSON.UseVisualStyleBackColor = true;
+            this.brnSaveJSON.Click += new System.EventHandler(this.btnSaveJSON_Click);
             // 
             // btnLoadJSON
             // 
@@ -102,6 +103,7 @@
             this.btnLoadJSON.TabIndex = 6;
             this.btnLoadJSON.Text = "odczyt JSON";
             this.btnLoadJSON.UseVisualStyleBackColor = true;
+            this.btnLoadJSON.Click += new System.EventHandler(this.btnLoadJSON_Click);
             // 
             // Form1
             // 

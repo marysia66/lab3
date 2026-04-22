@@ -82,6 +82,7 @@
             this.btnZatwierdz.TabIndex = 4;
             this.btnZatwierdz.Text = "zatwierdź";
             this.btnZatwierdz.UseVisualStyleBackColor = true;
+            this.btnZatwierdz.Click += new System.EventHandler(this.btnZatwierdz_Click);
             // 
             // btnAnuluj
             // 
